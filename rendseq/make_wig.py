@@ -70,6 +70,8 @@ def bowtie_to_wig(infile, wig_file_prefix="", peak_file=None):
 
     with open(infile, "r") as f:
         for line in f:
+            if line.startswith(("@HD\t", "@SQ\t", "@RG\t", "@PG\t", "@CO\t")):
+                continue
             fields = line.split("\t")
             length = len(fields[9])
             if (length > 14) and (length < 45):
